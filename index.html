@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - Vehicle Health Scan & Forecast</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            max-width: 700px;
+            width: 100%;
+            padding: 50px 40px;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: scaleIn 0.5s ease-out 0.2s both;
+            box-shadow: 0 10px 30px rgba(15, 32, 39, 0.3);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .success-icon svg {
+            width: 50px;
+            height: 50px;
+            stroke: white;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .product-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(15, 32, 39, 0.3);
+        }
+
+        .product-badge::before {
+            content: "🚗";
+            font-size: 20px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 35px;
+            margin: 30px 0;
+            text-align: left;
+            border: 1px solid #e9ecef;
+        }
+
+        .info-box h2 {
+            font-size: 22px;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-box h2::before {
+            content: "🔍";
+            font-size: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: white;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .info-content h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .info-content p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .next-steps {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .next-steps h3 {
+            font-size: 20px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .next-steps p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .benefit-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .benefit-item strong {
+            display: block;
+            color: #203a43;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .benefit-item span {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .contact-info {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 2px solid #e9ecef;
+            font-size: 16px;
+            color: #203a43;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .info-box {
+                padding: 25px 20px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 6L9 17l-5-5"/>
+            </svg>
+        </div>
+
+        <h1>Thank You for Your Purchase!</h1>
+        <p class="subtitle">Your order for Vehicle Health Scan & Forecast has been confirmed. We're excited to help you stay ahead of vehicle issues with our AI-powered diagnostic service.</p>
+
+        <div class="product-badge">
+            AI-Powered Vehicle Health Analysis
+        </div>
+
+        <div class="info-box">
+            <h2>What Happens Next?</h2>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <div class="info-content">
+                    <h3>Data Collection & Analysis</h3>
+                    <p>We'll analyze diagnostic data from your vehicle's sensors and computer systems. Our AI will process the information to identify patterns and potential issues.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="info-content">
+                    <h3>AI-Powered Forecasting</h3>
+                    <p>Our advanced AI algorithms will analyze the data to forecast potential problems weeks or months in advance—like a failing fuel pump or irregular brake wear—before they leave you stranded.</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                </div>
+                <div class="info-content">
+                    <h3>Your Detailed Health Report</h3>
+                    <p>You'll receive a comprehensive Vehicle Health Report that flags potential issues, provides maintenance recommendations, and helps you make informed decisions about your vehicle's care.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="next-steps">
+            <h3>Stay Ahead of Vehicle Problems</h3>
+            <p>Modern cars generate data that can forecast their future. Our service uses AI to transform that data into actionable insights, helping you avoid unexpected breakdowns and costly repairs.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <strong>Early Warning System</strong>
+                    <span>Predict issues weeks ahead</span>
+                </div>
+                <div class="benefit-item">
+                    <strong>Preventative Care</strong>
+                    <span>Maintain before problems arise</span>
+                </div>
+                <div class="benefit-item">
+                    <strong>Informed Decisions</strong>
+                    <span>Perfect for buyers & sellers</span>
+                </div>
+                <div class="benefit-item">
+                    <strong>Cost Savings</strong>
+                    <span>Avoid expensive repairs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <p>We appreciate your business and look forward to helping you maintain your vehicle's health!</p>
+        </div>
+    </div>
+</body>
+</html>
+
